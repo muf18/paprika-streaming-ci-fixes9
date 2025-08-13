@@ -1,0 +1,33 @@
+syntax = "proto3";
+package paprika.stream;
+
+message PriceUpdate {
+  string symbol = 1;
+  string venue = 2;
+  string price = 3;      // decimal as string
+  string size = 4;       // decimal as string
+  string ts = 5;         // RFC3339 timestamp
+}
+
+message Candle {
+  string symbol = 1;
+  string venue = 2;
+  string timeframe = 3;  // e.g. "1m","5m","1h"
+  string open = 4;
+  string high = 5;
+  string low = 6;
+  string close = 7;
+  string volume = 8;
+  string ts = 9;         // timestamp of candle close
+}
+
+message Subscribe {
+  repeated string symbols = 1;
+  repeated string timeframes = 2;
+  bool include_candles = 3;
+}
+
+message Ack {
+  string status = 1;     // "ok" or "error"
+  string message = 2;    // details
+}
